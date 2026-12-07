@@ -1,0 +1,5 @@
+# Data layer & tests (Member 4). sqlite3 is part of the Python standard library.
+pytest>=7.0
+# Other members add theirs below, e.g.:
+# streamlit>=1.30
+# python-dotenv>=1.0
