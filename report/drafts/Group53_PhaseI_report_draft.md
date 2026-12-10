@@ -13,8 +13,8 @@ BITS Pilani WILP · M.Tech AIML
 **Repository:** https://github.com/2025aa05560-madhu/conversational-ai-ncr-coordinator (tag `assignment-1`)
 **Video:** [Microsoft Stream link – see STREAM_LINK.txt]
 
-> Draft for the final report `report/Group_53_A1_PhaseI_Report.pdf`. Replace every *[bracket]*,
-> re-run the tests on Prayogshala, and add screenshots where marked 📸.
+> Draft for the final report `report/Group_53_A1_PhaseI_Report.pdf`. The remaining *[brackets]*
+> are the video details (Stream link and timestamps), filled in after recording.
 
 ---
 
@@ -252,7 +252,9 @@ python3 -m pip install -r requirements.txt
 python3 -m data.seed --reset                      # demo data
 streamlit run src/app.py --server.port 8501 --server.address 0.0.0.0
 ```
-📸 *[Screenshot: app running on Prayogshala, with the address bar visible.]*
+Screenshots: `evidence/colab/02_setup_versions.jpg` (clone, install, versions) and
+`evidence/colab/08_member1_streamlit_ui_blocked_pending_success.jpg` (the Streamlit app driven
+through a blocked, a pending and a successful closure).
 
 ### What works
 - **Chat UI:** user selector (site engineers, inspectors, project manager), example buttons,
@@ -277,7 +279,8 @@ streamlit run src/app.py --server.port 8501 --server.address 0.0.0.0
 ### Conversation transcripts
 The five transcripts below are produced by `python3 scripts/generate_transcripts.py`, which
 writes them to `evidence/transcripts/D3_transcripts.md` from fresh demo data.
-📸 *[Screenshot of the same flows in the Streamlit UI on Prayogshala.]*
+Screenshots: `evidence/colab/06_member3_multi_turn_conversation.jpg` (multi-turn conversation
+from raise to close) and `evidence/colab/08_member1_streamlit_ui_blocked_pending_success.jpg`.
 
 **Transcript 1 – UC1, raise with clarification**
 | User | Message | Status | Bot reply (shortened) |
@@ -319,26 +322,28 @@ writes them to `evidence/transcripts/D3_transcripts.md` from fresh demo data.
 ## D4. Testing and limitations
 
 ### Test environment
-Tests run on **BITS Prayogshala** (JupyterLab, Linux, Python 3.12.3, pytest 9.2.0):
+| Run | Environment | Scope | Result | Evidence |
+|---|---|---|---|---|
+| 8 Dec 2026 | **BITS Prayogshala** (JupyterLab, Linux 6.8, Python 3.12.3, pytest 9.2.0) | Data layer and demo data (conversation tests skipped – dialogue manager not yet merged) | 55 passed, 1 skipped | `evidence/01_prayogshala_…`–`05_prayogshala_…`, `evidence/test_results_prayogshala.md` |
+| 10 Dec 2026 | Google Colab (Linux, Python 3.13.18, pytest 9.2.0, Streamlit 1.68.0), `group53.ipynb` → Run all | All four modules, Streamlit UI, full suite | **133 passed** | `evidence/colab/01_…`–`10_…` |
+
+Commands:
 ```bash
 python3 -m data.seed --reset
 python3 -m pytest -v
 python3 scripts/test_report.py      # writes evidence/test_results.md
 ```
-*[Re-run on Prayogshala after the 10 Dec code was added, then update the date, counts and
-screenshots. The 8 Dec run (data layer only: 55 passed, 1 skipped) is in
-`evidence/01_…`–`05_…` and `evidence/test_results_prayogshala.md`.]*
 
 ### Summary
-| Suite | File | Tests | Result *[date of Prayogshala run]* |
+| Suite | File | Tests | Result (Colab, 10 Dec 2026) |
 |---|---|---|---|
-| Data layer | `tests/test_repository.py` | 50 | *[50 passed]* |
-| Demo data | `tests/test_seed.py` | 5 | *[5 passed]* |
-| NLU | `tests/test_nlu.py` | 38 | *[38 passed]* |
-| Closure rules | `tests/test_rules.py` | 20 | *[20 passed]* |
-| Dialogue manager | `tests/test_dialogue.py` | 12 | *[12 passed]* |
-| End-to-end scenarios | `tests/test_scenarios.py` | 8 | *[8 passed]* |
-| **Total** | | **133** | *[133 passed]* |
+| Data layer | `tests/test_repository.py` | 50 | 50 passed |
+| Demo data | `tests/test_seed.py` | 5 | 5 passed |
+| NLU | `tests/test_nlu.py` | 38 | 38 passed |
+| Closure rules | `tests/test_rules.py` | 20 | 20 passed |
+| Dialogue manager | `tests/test_dialogue.py` | 12 | 12 passed |
+| End-to-end scenarios | `tests/test_scenarios.py` | 8 | 8 passed |
+| **Total** | | **133** | **133 passed** |
 
 ### Scenario tests
 | ID | Scenario | Input | Expected | Actual | Pass |
@@ -370,15 +375,17 @@ screenshots. The 8 Dec run (data layer only: 55 passed, 1 skipped) is in
 | Corrupt database handled | `test_corrupt_database_file_raises_repository_error` | ✔ |
 | LLM used only when rules fail; bad LLM answers ignored | `test_llm_only_used_when_rules_fail`, `test_bad_llm_answer_is_ignored` | ✔ |
 
-📸 *[Screenshot of `pytest -v` summary and `evidence/test_results.md` on Prayogshala.]*
+Screenshots: `evidence/colab/09_d4_scenario_tests_8_passed.jpg` (TS1–TS5, NEG1–NEG3) and
+`evidence/colab/10_full_suite_133_passed.jpg`; earlier Prayogshala run:
+`evidence/03_prayogshala_pytest_part2_summary.png`.
 
 ### Reproducibility
 | Item | Value |
 |---|---|
-| Python / pytest | 3.12.3 / 9.2.0 (Prayogshala) |
-| Streamlit | *[`python3 -m streamlit version` on Prayogshala]* |
-| NLU | Rule-based; no model needed. Optional LLM: *[model ID, e.g. gpt-4o-mini or llama3.1:8b, or "not used"]* |
-| Quantization | Not applicable (no local model in the default setup) *[or state it if Ollama was used]* |
+| Python / pytest | 3.12.3 / 9.2.0 (Prayogshala, 8 Dec); 3.13.18 / 9.2.0 (Colab, 10 Dec) |
+| Streamlit | 1.68.0 (Colab, 10 Dec) |
+| NLU | Rule-based; no model needed. Optional LLM fallback not used in these runs (`LLM_API_KEY` not set) |
+| Quantization | Not applicable (no local model used) |
 | Data | Synthetic seed data (`data/seed.py`); tests use a fixed clock (1 Dec 2026 09:00 UTC) |
 | Measurement | Pass/fail of automated tests; transcripts generated from fresh seed data |
 
@@ -425,6 +432,15 @@ The first version of all code, tests, scripts and documentation in the repositor
 with Claude (Anthropic), which also helped with Git and Prayogshala setup. *[Each member: state
 what you reviewed, changed, tested and can explain, and which other tools, if any, you used.]*
 
-## Prayogshala usage
-📸 *[Screenshots: Prayogshala / BITS lab launch page with BITS ID; notebook running seed and
-tests; Streamlit app.]* Existing evidence: `evidence/01_…`–`05_…`.
+## Execution evidence (screenshots)
+| Environment | Files | Shows |
+|---|---|---|
+| BITS Prayogshala, 8 Dec 2026 | `evidence/01_prayogshala_seed_data.png` | Demo data seeded |
+| | `evidence/02_prayogshala_pytest_part1.png`, `03_prayogshala_pytest_part2_summary.png` | Data-layer tests: 55 passed, 1 skipped |
+| | `evidence/04_prayogshala_test_report_part1.png`, `05_prayogshala_test_report_part2.png` | Generated test report |
+| Google Colab, 10 Dec 2026 (`group53.ipynb`) | `evidence/colab/01_notebook_header_team.jpg`, `02_setup_versions.jpg` | Team, setup and versions |
+| | `evidence/colab/03_member4_data_layer_55_passed.jpg` | Member 4 – data layer |
+| | `evidence/colab/04_member2_nlu_38_passed.jpg` | Member 2 – NLU |
+| | `evidence/colab/05_…`, `06_…`, `07_member3_dialogue_32_passed.jpg` | Member 3 – rules and dialogue |
+| | `evidence/colab/08_member1_streamlit_ui_blocked_pending_success.jpg` | Member 1 – Streamlit UI |
+| | `evidence/colab/09_d4_scenario_tests_8_passed.jpg`, `10_full_suite_133_passed.jpg` | D4 scenarios and full suite (133 passed) |

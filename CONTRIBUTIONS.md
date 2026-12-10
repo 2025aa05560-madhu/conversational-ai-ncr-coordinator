@@ -13,7 +13,7 @@ Each member fills in their own section.
 ### Member 4 – BOLLA MADHU BABU (2025AA05560, Coordinator) – Data layer & testing
 - **Files:** `src/db/schema.sql`, `src/db/repository.py`, `data/seed.py`, `tests/conftest.py`, `tests/test_repository.py`, `tests/test_seed.py`, `tests/test_scenarios.py`, `scripts/test_report.py`, `docs/INTERFACE.md`, `docs/MEMBER4_DATA_AND_TESTING.md`
 - **What it does:** SQLite schema (6 tables with constraints), repository layer used by all other modules, closure-facts query for the rule engine, audit log of real outcomes, synthetic seed data for every use case, 55 data-layer tests and 8 end-to-end conversation tests (TS1–TS5, NEG1–NEG3), test-report generator.
-- **Execution evidence:** run on BITS Prayogshala on 8 Dec 2026 – 55 passed, 1 skipped (`evidence/01_…` to `evidence/05_…`, `evidence/test_results_prayogshala.md`).
+- **Execution evidence:** BITS Prayogshala, 8 Dec 2026 – 55 passed, 1 skipped (`evidence/01_prayogshala_…` to `05_prayogshala_…`, `evidence/test_results_prayogshala.md`); Google Colab, 10 Dec 2026 – full `group53.ipynb` run, 133 passed (`evidence/colab/`).
 - **Challenge and resolution:** [describe, in your own words, one problem you actually hit while running or changing this code]
 - **AI assistance:** Claude (Anthropic) was used to generate the first version of the schema, repository, seed data, tests, test-report script and documentation, and to help with Git and Prayogshala setup. [Add what you reviewed, changed or verified yourself.]
 
