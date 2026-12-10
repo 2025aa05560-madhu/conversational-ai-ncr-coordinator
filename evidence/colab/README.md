@@ -1,5 +1,7 @@
 # group53.ipynb – Google Colab run, 10 Dec 2026
 
+BITS Prayogshala was unavailable on 10 Dec 2026, so this full run was done in Google Colab with the same notebook and commands.
+
 Full run of `group53.ipynb` (commit `7667b77`) with **Runtime → Run all** on a fresh Colab
 runtime. Run by the coordinator, BOLLA MADHU BABU (2025AA05560), as group evidence that every
 module works together. Each member still demonstrates their own module in their video segment.

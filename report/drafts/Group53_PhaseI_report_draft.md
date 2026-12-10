@@ -322,6 +322,8 @@ from raise to close) and `evidence/colab/08_member1_streamlit_ui_blocked_pending
 ## D4. Testing and limitations
 
 ### Test environment
+> **Note:** BITS Prayogshala was not available when the remaining modules were completed (10 December 2026), so the full run of all four modules was carried out in **Google Colab**, using the same repository, notebook (`group53.ipynb`) and commands. The earlier data-layer run on 8 December 2026 was done on Prayogshala.
+
 | Run | Environment | Scope | Result | Evidence |
 |---|---|---|---|---|
 | 8 Dec 2026 | **BITS Prayogshala** (JupyterLab, Linux 6.8, Python 3.12.3, pytest 9.2.0) | Data layer and demo data (conversation tests skipped – dialogue manager not yet merged) | 55 passed, 1 skipped | `evidence/01_prayogshala_…`–`05_prayogshala_…`, `evidence/test_results_prayogshala.md` |
