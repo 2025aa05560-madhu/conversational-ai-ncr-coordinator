@@ -8,8 +8,8 @@ raise, track and close **Non-Conformance Reports (NCRs)** on a construction site
 **an NCR cannot be closed until a corrective action is completed, evidence is attached and an
 inspector has signed off.** The bot never reports an action as done unless it actually succeeded.
 
-> **Status:** 🚧 Phase I in progress. ✅ Data layer & tests (Member 4) are complete.
-> NLU, dialogue manager and Streamlit UI are being built – see [Team ownership](#team-ownership).
+> **Status:** ✅ Phase I prototype working end to end – Streamlit chat UI, NLU, dialogue manager
+> with closure rules, SQLite data layer and 133 passing tests.
 
 ---
 
@@ -101,7 +101,7 @@ Module contracts are documented in [`docs/INTERFACE.md`](docs/INTERFACE.md).
 | Language | Python 3.10+ | Course requirement; rich NLP ecosystem |
 | UI | Streamlit | Chat UI in pure Python, quick to demo |
 | Database | SQLite | Zero setup, single file, enough for a single-site prototype |
-| NLU | LLM with rule-based fallback | *To be finalised by Member 2* |
+| NLU | Rule-based intents + regex entities, optional LLM fallback | Works offline and deterministically on Prayogshala; every rule is unit-tested. An OpenAI-compatible LLM (OpenAI, Ollama, …) is used only for messages the rules can't classify, and only if `LLM_API_KEY` is set |
 | Testing | pytest | Standard, readable, produces JUnit XML for evidence |
 
 ---
@@ -114,13 +114,21 @@ Module contracts are documented in [`docs/INTERFACE.md`](docs/INTERFACE.md).
 │   ├── db/
 │   │   ├── schema.sql          # database schema
 │   │   └── repository.py       # data access layer (NCRRepository)
-│   ├── nlu/                    # (Member 2) intent + entity extraction
-│   ├── dialogue/               # (Member 3) state + dialogue manager
-│   ├── rules/                  # (Member 3) closure rules
-│   └── app.py                  # (Member 1) Streamlit entry point
+│   ├── nlu/
+│   │   ├── intent.py           # intent classification (rules + optional LLM)
+│   │   └── entities.py         # NCR id, block, location, severity, age, evidence …
+│   ├── llm_client.py           # optional OpenAI-compatible LLM fallback
+│   ├── dialogue/
+│   │   ├── state.py            # per-session context (current NCR, pending question)
+│   │   └── manager.py          # DialogueManager.handle() – the conversation logic
+│   ├── rules/closure.py        # closure business rules + allowed status moves
+│   ├── logging_utils.py        # transcript logging / Markdown export
+│   └── app.py                  # Streamlit chat UI
 ├── data/seed.py                # synthetic demo data
-├── tests/                      # pytest suite
-├── scripts/test_report.py      # writes evidence/test_results.md
+├── tests/                      # pytest suite (133 tests)
+├── scripts/
+│   ├── test_report.py          # writes evidence/test_results.md
+│   └── generate_transcripts.py # writes evidence/transcripts/D3_transcripts.md
 ├── docs/                       # interface + module docs
 ├── evidence/                   # screenshots, transcripts, test results
 ├── report/                     # final PDF report
@@ -137,7 +145,8 @@ Module contracts are documented in [`docs/INTERFACE.md`](docs/INTERFACE.md).
 - Python **3.10 or newer** (`python3 --version`)
 - Git
 - Development and testing on **BITS Prayogshala** (screenshots go in `evidence/`)
-- LLM API key – *only once the NLU module is added*; never commit it
+- *Optional:* an LLM API key (or a local Ollama model) for the NLU fallback – the bot works
+  without one. Put it in `.env`, never commit it.
 
 ---
 
@@ -175,9 +184,23 @@ Seeded 5 users and 8 NCRs into data/ncr.db
   NCR-008  OPEN              Block B  Missing fire-stop sealant
 ```
 
-**2. Start the chatbot** *(available once Member 1's UI is merged)*
+**2. Start the chatbot**
 ```bash
 streamlit run src/app.py
+```
+Open the URL it prints (default http://localhost:8501). On Prayogshala or another remote
+machine use `streamlit run src/app.py --server.port 8501 --server.address 0.0.0.0` and open the
+port through the lab's proxy. The app creates and seeds `data/ncr.db` automatically if it does
+not exist.
+
+In the app: pick a user in the sidebar (switch between site engineer and inspector to see the
+approval rules), chat in the **Chat** tab, and check the **NCR register** and **Audit log** tabs.
+Every turn is saved to `evidence/transcripts/session_*.jsonl`; **Download transcript** exports it
+as Markdown.
+
+**3. Generate the five D3 transcripts without the UI**
+```bash
+python3 scripts/generate_transcripts.py      # -> evidence/transcripts/D3_transcripts.md
 ```
 
 **Demo users** (all synthetic): `ravi.se`, `anita.se` (site engineers), `meera.qc`, `john.qc`
@@ -189,10 +212,14 @@ streamlit run src/app.py
 
 | Input | Status | Example response |
 |---|---|---|
-| `close NCR-003` | BLOCKED | "NCR-003 can't be closed yet. Missing: evidence, inspector sign-off." |
-| `close NCR-004` (as site engineer) | PENDING | "NCR-004 is ready. Sent to an inspector for approval." |
-| `show open NCRs in Block B older than 7 days` | INFO | List with NCR-005 and NCR-007 |
-| `close NCR-999` | FAILED | "NCR-999 does not exist." |
+| `I want to raise an NCR` | CLARIFY | "Sure. What is the defect? Describe it briefly, with where it is…" |
+| `show NCR-001` → `add corrective action: re-grout` → `mark it done` | SUCCESS | Action added to and completed on NCR-001 without asking for the ID again |
+| `close NCR-003` | BLOCKED | "NCR-003 can't be closed yet. Missing: evidence (…), inspector sign-off." |
+| `close NCR-004` (as site engineer) | PENDING | "…only an inspector can close it. NCR-004 is now PENDING APPROVAL. Inspectors were notified (simulated…)" |
+| `close NCR-004` (as inspector) | SUCCESS | "NCR-004 is now CLOSED by meera.qc…" |
+| `show open NCRs in Block B older than 7 days` | INFO | List with NCR-005 and NCR-007 (not NCR-008) |
+| `close NCR-999` | FAILED | "NCR-999 does not exist. Nothing was changed." |
+| `asdfgh qwerty` | CLARIFY | "Sorry, I didn't understand that. Could you rephrase?…" |
 
 ---
 
@@ -207,10 +234,12 @@ python3 scripts/test_report.py     # also writes evidence/test_results.md
 |---|---|
 | `tests/test_repository.py` | Schema, CRUD, filters, closure facts, audit logging, DB failure handling |
 | `tests/test_seed.py` | Demo data supports every use case |
+| `tests/test_nlu.py` | Intent classification (22 phrasings), entity extraction, LLM fallback behaviour |
+| `tests/test_rules.py` | Closure rules for every role and missing-item combination, status transitions |
+| `tests/test_dialogue.py` | Full lifecycle to closure, clarification limits, cancel, role checks, action labels |
 | `tests/test_scenarios.py` | 5 scenario + 3 negative end-to-end chatbot tests (TS1–TS5, NEG1–NEG3) |
 
-Current result: **55 passed, 1 skipped**. `test_scenarios.py` is skipped automatically until
-the dialogue manager (`src/dialogue/manager.py`) is merged; it then runs with no changes.
+Current result: **133 passed**.
 
 ---
 
@@ -235,10 +264,13 @@ Failures are logged in `audit_log` as `FAILED`, never as success.
 - Single-site prototype on SQLite; no concurrent multi-user writes.
 - No real login: the user is chosen from a list of synthetic demo users.
 - Evidence is stored as a file name / reference; files are not uploaded or checked.
-- English-only input.
-- Status changes are not yet restricted to a fixed transition order at the database level
+- English-only input; the rule-based NLU understands the phrasings it was written for. Unusual
+  wording gets a clarification request (or the optional LLM fallback) rather than a guess.
+- One clarifying question is pending at a time; after two unhelpful answers the request is dropped.
+- An inspector saying "close" on a fully worked NCR counts as their approval.
+- Status changes are not restricted to a fixed transition order at the database level
   (enforced by the rule engine instead).
-- *Further limitations to be added after integration testing.*
+- Notifications to inspectors are simulated; no email or message is sent.
 
 ---
 
@@ -254,7 +286,7 @@ Failures are logged in `audit_log` as `FAILED`, never as success.
 
 | Member | Registration No. | Module | Key files |
 |---|---|---|---|
-| Member 1 – *[Name]* (Coordinator) | *[Reg]* | UI & integration | `src/app.py`, `src/ui/` |
+| Member 1 – *[Name]* (Coordinator) | *[Reg]* | UI & integration | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
 | Member 2 – *[Name]* | *[Reg]* | NLU | `src/nlu/`, `src/llm_client.py` |
 | Member 3 – *[Name]* | *[Reg]* | Dialogue manager & rules | `src/dialogue/`, `src/rules/` |
 | Member 4 – *[Name]* | 2025AA05560 | Data layer & testing | `src/db/`, `data/seed.py`, `tests/`, `scripts/` |
@@ -265,9 +297,11 @@ Details, commits and challenges per member: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.m
 
 ## AI assistance disclosure
 
-AI tools were used during development, as permitted by the course. Each member lists the
-tools, how they were used and which parts were generated in `CONTRIBUTIONS.md`. All code has
-been reviewed, run and tested by its credited author, who can explain it.
+AI tools were used during development. The first version of every module in this repository
+(data layer, NLU, dialogue manager and rules, Streamlit UI, tests, scripts and documentation)
+was generated with Claude (Anthropic) and committed from the `2025aa05560-madhu` account. Each
+member records in `CONTRIBUTIONS.md` what they reviewed, changed, tested and demonstrated
+themselves.
 
 ---
 

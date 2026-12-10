@@ -48,25 +48,41 @@ reply with status `FAILED` – never say "done" if a repository call raised.
 
 Every write is already logged in `audit_log` as SUCCESS or FAILED automatically.
 
-## 2. Dialogue manager (Member 3) – expected by `tests/test_scenarios.py`
+## 2. Dialogue manager (Member 3) – `src/dialogue/manager.py`  ✅ done
 
 ```python
-from src.dialogue.manager import DialogueManager
-dm = DialogueManager(repo)                     # one per chat session
+from src.dialogue import DialogueManager
+dm = DialogueManager(repo, llm=None)          # one per chat session
 resp = dm.handle("close NCR-003", user="ravi.se")
 resp.status   # "SUCCESS" | "BLOCKED" | "PENDING" | "FAILED" | "SIMULATED" | "CLARIFY" | "INFO"
 resp.text     # message for the user
+resp.actions  # [(description, status), ...] – every backend action with its own label
+resp.intent   # intent that was handled
+dm.state      # DialogueState: current_ncr, last_action_id, pending question, turns
 ```
-Once this file exists, the 8 scenario/negative tests stop skipping and run automatically.
 
-## 3. NLU (Member 2) – suggested
+Rules: `src/rules/closure.py` → `evaluate_closure(facts, role)` returns one of
+`ALREADY_CLOSED`, `BLOCKED`, `PENDING`, `APPROVE_AND_CLOSE`, `CLOSE`.
+Pure function, no database access.
+
+## 3. NLU (Member 2) – `src/nlu/`  ✅ done
 
 ```python
-parse(text: str, context: dict) -> {"intent": str, "entities": dict, "confidence": float}
+from src.nlu import parse
+r = parse("show open NCRs in Block B older than 7 days", llm=None)
+r.intent      # "list_ncrs"
+r.entities    # {"block": "Block B", "older_than_days": 7, "open_only": True}
+r.confidence  # 0.0–1.0
+r.source      # "rules" | "llm" | "none"
 ```
-Intents: `raise_ncr`, `show_ncr`, `list_ncrs`, `add_action`, `complete_action`,
-`add_evidence`, `signoff`, `close_ncr`, `help`, `unknown`.
+Intents: `greet_help`, `cancel`, `raise_ncr`, `show_ncr`, `list_ncrs`, `add_action`,
+`complete_action`, `add_evidence`, `signoff`, `close_ncr`, `unknown`.
 
-## 4. UI (Member 1)
-Creates one `NCRRepository` (cache with `st.cache_resource`) and one `DialogueManager` per
-session (`st.session_state`), shows `resp.text` with a coloured badge for `resp.status`.
+Optional LLM: `src/llm_client.get_llm_from_env()` returns an object with
+`classify(text, intents) -> str | None`, or `None` when `LLM_API_KEY` is not set.
+
+## 4. UI (Member 1) – `src/app.py`  ✅ done
+Creates one `NCRRepository` (cached with `st.cache_resource`) and one `DialogueManager` per
+browser session (`st.session_state`), shows `resp.text` with a coloured badge for
+`resp.status`, lists `resp.actions`, and logs each turn with `TranscriptLogger`
+(`src/logging_utils.py`).
