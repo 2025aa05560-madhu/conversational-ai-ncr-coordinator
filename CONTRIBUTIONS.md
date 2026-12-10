@@ -11,9 +11,11 @@
 Each member fills in their own section.
 
 ### Member 4 – Data layer & testing
-- **Files:** `src/db/schema.sql`, `src/db/repository.py`, `data/seed.py`, `tests/`, `scripts/test_report.py`, `docs/INTERFACE.md`
-- **Challenge and resolution:** [describe one you actually faced]
-- **AI assistance:** [tool, what it was used for, which parts were generated]
+- **Files:** `src/db/schema.sql`, `src/db/repository.py`, `data/seed.py`, `tests/conftest.py`, `tests/test_repository.py`, `tests/test_seed.py`, `tests/test_scenarios.py`, `scripts/test_report.py`, `docs/INTERFACE.md`, `docs/MEMBER4_DATA_AND_TESTING.md`
+- **What it does:** SQLite schema (6 tables with constraints), repository layer used by all other modules, closure-facts query for the rule engine, audit log of real outcomes, synthetic seed data for every use case, 55 data-layer tests and 8 end-to-end conversation tests, test-report generator.
+- **Execution evidence:** run on BITS Prayogshala on 8 Dec 2026 – 55 passed, 1 skipped (`evidence/01_…` to `evidence/05_…`, `evidence/test_results_prayogshala.md`).
+- **Challenge and resolution:** [describe, in your own words, one problem you actually hit while running or changing this code]
+- **AI assistance:** Claude (Anthropic) was used to generate the first version of the schema, repository, seed data, tests, test-report script and documentation, and to help with Git and Prayogshala setup. [Add what you reviewed, changed or verified yourself.]
 
 ### Member 1 – UI & integration
 - **Files:**
