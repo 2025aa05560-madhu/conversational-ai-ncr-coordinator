@@ -1,5 +1,7 @@
-# Data layer & tests (Member 4). sqlite3 is part of the Python standard library.
-pytest>=7.0
-# Other members add theirs below, e.g.:
-# streamlit>=1.30
-# python-dotenv>=1.0
+# Group 53 – NCR Closure Coordinator. sqlite3 is part of the Python standard library.
+streamlit>=1.40        # chat UI (src/app.py)
+pytest>=7.0            # tests
+
+# Optional: LLM fallback for messages the rules don't understand.
+# Install only if you set LLM_API_KEY in .env:
+#   python3 -m pip install "openai>=1.40"
