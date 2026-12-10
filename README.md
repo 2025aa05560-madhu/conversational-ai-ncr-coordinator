@@ -286,9 +286,9 @@ Failures are logged in `audit_log` as `FAILED`, never as success.
 
 | Member | Registration No. | Module | Key files |
 |---|---|---|---|
-| Member 1 – *[Name]* (Coordinator) | *[Reg]* | UI & integration | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
-| Member 2 – *[Name]* | *[Reg]* | NLU | `src/nlu/`, `src/llm_client.py` |
-| Member 3 – *[Name]* | *[Reg]* | Dialogue manager & rules | `src/dialogue/`, `src/rules/` |
+| Member 1 – GARUD NILESH PRALHAD (Coordinator) | 2025AA05754 | UI & integration | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
+| Member 2 – D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | `src/nlu/`, `src/llm_client.py` |
+| Member 3 – HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | `src/dialogue/`, `src/rules/` |
 | Member 4 – *[Name]* | 2025AA05560 | Data layer & testing | `src/db/`, `data/seed.py`, `tests/`, `scripts/` |
 
 Details, commits and challenges per member: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).

@@ -2,9 +2,9 @@
 
 | Member | Registration No. | Technical contribution | Video timestamp | Demonstrated component | Repository evidence |
 |---|---|---|---|---|---|
-| Member 1 – [Name] | [Reg] | UI & integration | [mm:ss–mm:ss] | Streamlit app running, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
-| Member 2 – [Name] | [Reg] | NLU | [mm:ss–mm:ss] | Intent/entity output on sample inputs, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
-| Member 3 – [Name] | [Reg] | Dialogue manager & rules | [mm:ss–mm:ss] | Multi-turn demo, blocked and pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
+| Member 1 – GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | [mm:ss–mm:ss] | Streamlit app running, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
+| Member 2 – D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | [mm:ss–mm:ss] | Intent/entity output on sample inputs, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
+| Member 3 – HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | [mm:ss–mm:ss] | Multi-turn demo, blocked and pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
 | Member 4 – [Name] | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, pytest suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
 
 ## Per-member details
@@ -22,21 +22,21 @@ Each member fills in their own section.
 > 10 Dec 2026. Each member below must record, in their own words, what they then reviewed,
 > changed, tested and demonstrated, and commit those changes from their own GitHub account.
 
-### Member 1 – UI & integration
+### Member 1 – GARUD NILESH PRALHAD (2025AA05754) – UI & integration
 - **Files:** `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py`
 - **What it does:** Streamlit chat UI with user/role selector, status badges and per-action labels, NCR register and audit-log tabs, conversation-context panel, transcript logging to `evidence/transcripts/` and Markdown export; script that produces the five D3 transcripts.
 - **Own work (review / changes / testing):** [fill in]
 - **Challenge and resolution:** [fill in, in your own words]
 - **AI assistance:** Initial version generated with Claude (see note above). [Add what you changed.]
 
-### Member 2 – NLU
+### Member 2 – D'SILVA ORVIL RANJAN RANJANA (2025AA05499) – NLU
 - **Files:** `src/nlu/intent.py`, `src/nlu/entities.py`, `src/llm_client.py`, `tests/test_nlu.py`
 - **What it does:** Rule-based classification of 11 intents, regex extraction of NCR id, block, location, severity, age, status filter, evidence, decision and action text; optional OpenAI-compatible LLM fallback for messages the rules can't classify.
 - **Own work (review / changes / testing):** [fill in]
 - **Challenge and resolution:** [fill in, in your own words]
 - **AI assistance:** Initial version generated with Claude (see note above). [Add what you changed.]
 
-### Member 3 – Dialogue manager & rules
+### Member 3 – HIMANSHU KUMAR (2025AA05376) – Dialogue manager & rules
 - **Files:** `src/dialogue/state.py`, `src/dialogue/manager.py`, `src/rules/closure.py`, `tests/test_rules.py`, `tests/test_dialogue.py`
 - **What it does:** Session state for multi-turn context, one-question-at-a-time clarification with a retry limit, intent handlers, closure rule engine (blocked / pending / approve-and-close), status labels on every backend action, repository errors turned into FAILED replies.
 - **Own work (review / changes / testing):** [fill in]
