@@ -1,11 +1,11 @@
 # Individual contributions – Group 53
 
-| Member | Registration No. | Technical contribution | Video timestamp | Demonstrated component | Repository evidence |
-|---|---|---|---|---|---|
-| Member 1 – GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | [mm:ss–mm:ss] | Streamlit app running, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
-| Member 2 – D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | [mm:ss–mm:ss] | Intent/entity output on sample inputs, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
-| Member 3 – HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | [mm:ss–mm:ss] | Multi-turn demo, blocked and pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
-| Member 4 – BOLLA MADHU BABU (Coordinator) | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, pytest suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
+| Member | Registration No. | Technical contribution | Demonstrated component | Repository evidence |
+|---|---|---|---|---|
+| Member 1 – GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | Streamlit app running, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
+| Member 2 – D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | Intent/entity output on sample inputs, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
+| Member 3 – HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | Multi-turn demo, blocked and pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
+| Member 4 – BOLLA MADHU BABU (Coordinator) | 2025AA05560 | Data layer & testing | Seed data, pytest suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
 
 ## Per-member details
 Each member fills in their own section.

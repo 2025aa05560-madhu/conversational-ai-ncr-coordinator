@@ -11,10 +11,7 @@ BITS Pilani WILP · M.Tech AIML
 | BOLLA MADHU BABU (Coordinator) | 2025AA05560 | Member 4 – Data layer & testing |
 
 **Repository:** https://github.com/2025aa05560-madhu/conversational-ai-ncr-coordinator (tag `assignment-1`)
-**Video:** [Microsoft Stream link – see STREAM_LINK.txt]
 
-> Draft for the final report `report/Group_53_A1_PhaseI_Report.pdf`. The remaining *[brackets]*
-> are the video details (Stream link and timestamps), filled in after recording.
 
 ---
 
@@ -418,12 +415,12 @@ Screenshots: `evidence/colab/09_d4_scenario_tests_8_passed.jpg` (TS1–TS5, NEG1
 ---
 
 ## D5. Individual contributions
-| Member | Registration No. | Technical contribution | Video timestamp | Demonstrated component | Repository evidence |
-|---|---|---|---|---|---|
-| GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | [mm:ss–mm:ss] | Streamlit app, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
-| D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | [mm:ss–mm:ss] | Intent/entity output, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
-| HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | [mm:ss–mm:ss] | Multi-turn demo, blocked/pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
-| BOLLA MADHU BABU | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, test suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
+| Member | Registration No. | Technical contribution | Demonstrated component | Repository evidence |
+|---|---|---|---|---|
+| GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | Streamlit app, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
+| D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | Intent/entity output, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
+| HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | Multi-turn demo, blocked/pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
+| BOLLA MADHU BABU | 2025AA05560 | Data layer & testing | Seed data, test suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
 
 Per-member challenges and own work: see `CONTRIBUTIONS.md`.
 

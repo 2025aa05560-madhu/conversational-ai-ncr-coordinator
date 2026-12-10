@@ -134,8 +134,7 @@ Module contracts are documented in [`docs/INTERFACE.md`](docs/INTERFACE.md).
 ├── report/                     # final PDF report
 ├── requirements.txt
 ├── .env.example
-├── CONTRIBUTIONS.md
-└── STREAM_LINK.txt
+└── CONTRIBUTIONS.md
 ```
 
 ---
@@ -308,5 +307,4 @@ themselves.
 ## Submission links
 
 - Report: `report/Group_53_A1_PhaseI_Report.pdf`
-- Video (Microsoft Stream): see `STREAM_LINK.txt`
 - Phase I snapshot: git tag `assignment-1`
