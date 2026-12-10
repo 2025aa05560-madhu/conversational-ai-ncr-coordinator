@@ -41,7 +41,10 @@ def main() -> int:
             result = "PASS"
         counts[result] += 1
         module = case.get("classname", "").split(".")[-1]
-        rows.append(f"| {len(rows) + 1} | `{module}` | `{case.get('name')}` | {result} | "
+        name = case.get("name", "")
+        if not module:  # a whole file skipped at collection, e.g. tests.test_scenarios
+            module, name = name.split(".")[-1], "(whole file)"
+        rows.append(f"| {len(rows) + 1} | `{module}` | `{name}` | {result} | "
                     f"{float(case.get('time', 0)):.3f}s |")
 
     try:
