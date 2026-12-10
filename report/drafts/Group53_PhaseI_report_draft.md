@@ -8,7 +8,7 @@ BITS Pilani WILP · M.Tech AIML
 | GARUD NILESH PRALHAD | 2025AA05754 | Member 1 – UI & integration |
 | D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | Member 2 – NLU |
 | HIMANSHU KUMAR | 2025AA05376 | Member 3 – Dialogue manager & rules |
-| [Name] | 2025AA05560 | Member 4 – Data layer & testing |
+| BOLLA MADHU BABU (Coordinator) | 2025AA05560 | Member 4 – Data layer & testing |
 
 **Repository:** https://github.com/2025aa05560-madhu/conversational-ai-ncr-coordinator (tag `assignment-1`)
 **Video:** [Microsoft Stream link – see STREAM_LINK.txt]
@@ -414,7 +414,7 @@ screenshots. The 8 Dec run (data layer only: 55 passed, 1 skipped) is in
 | GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | [mm:ss–mm:ss] | Streamlit app, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
 | D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | [mm:ss–mm:ss] | Intent/entity output, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
 | HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | [mm:ss–mm:ss] | Multi-turn demo, blocked/pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
-| [Name] | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, test suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
+| BOLLA MADHU BABU | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, test suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
 
 Per-member challenges and own work: see `CONTRIBUTIONS.md`.
 

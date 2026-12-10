@@ -5,12 +5,12 @@
 | Member 1 – GARUD NILESH PRALHAD | 2025AA05754 | UI & integration | [mm:ss–mm:ss] | Streamlit app running, transcripts | `src/app.py`, `src/logging_utils.py`, `scripts/generate_transcripts.py` |
 | Member 2 – D'SILVA ORVIL RANJAN RANJANA | 2025AA05499 | NLU | [mm:ss–mm:ss] | Intent/entity output on sample inputs, NLU tests | `src/nlu/`, `src/llm_client.py`, `tests/test_nlu.py` |
 | Member 3 – HIMANSHU KUMAR | 2025AA05376 | Dialogue manager & rules | [mm:ss–mm:ss] | Multi-turn demo, blocked and pending closure | `src/dialogue/`, `src/rules/`, `tests/test_rules.py`, `tests/test_dialogue.py` |
-| Member 4 – [Name] | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, pytest suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
+| Member 4 – BOLLA MADHU BABU (Coordinator) | 2025AA05560 | Data layer & testing | [mm:ss–mm:ss] | Seed data, pytest suite, test report | `src/db/`, `data/seed.py`, `tests/`, `scripts/test_report.py` |
 
 ## Per-member details
 Each member fills in their own section.
 
-### Member 4 – Data layer & testing
+### Member 4 – BOLLA MADHU BABU (2025AA05560, Coordinator) – Data layer & testing
 - **Files:** `src/db/schema.sql`, `src/db/repository.py`, `data/seed.py`, `tests/conftest.py`, `tests/test_repository.py`, `tests/test_seed.py`, `tests/test_scenarios.py`, `scripts/test_report.py`, `docs/INTERFACE.md`, `docs/MEMBER4_DATA_AND_TESTING.md`
 - **What it does:** SQLite schema (6 tables with constraints), repository layer used by all other modules, closure-facts query for the rule engine, audit log of real outcomes, synthetic seed data for every use case, 55 data-layer tests and 8 end-to-end conversation tests (TS1–TS5, NEG1–NEG3), test-report generator.
 - **Execution evidence:** run on BITS Prayogshala on 8 Dec 2026 – 55 passed, 1 skipped (`evidence/01_…` to `evidence/05_…`, `evidence/test_results_prayogshala.md`).
